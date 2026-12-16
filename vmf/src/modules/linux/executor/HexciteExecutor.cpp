@@ -86,11 +86,6 @@ public:
         disconnectForkserver();
         waitpid(pid, nullptr, 0);
         forkserver_pid = 0;
-        /* disconnectForkserver() leaves the fuzzer's ends of the control and status pipes open. They
-           are replaced at every start; the oracle restarts often enough to run out of descriptors (and
-           to hit the fixed descriptors 198/199 the forkserver protocol uses). */
-        close(CTRL_PIPE_WR);
-        close(STAT_PIPE_RD);
         shm_id = -1;
         trace_bits = nullptr;
     }
